@@ -113,14 +113,19 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(target_os = "macos")]
     let (tx, rx) = std::sync::mpsc::channel();
     #[cfg(target_os = "macos")]
+    let (files, documents) = std::sync::mpsc::channel();
+    #[cfg(target_os = "macos")]
     let wake = std::sync::Arc::new(std::sync::OnceLock::<oxiview::desktop::WindowWaker>::new());
     #[cfg(target_os = "macos")]
     let signal = wake.clone();
+    #[cfg(target_os = "macos")]
+    let document_signal = wake.clone();
     let setup = move || {
         let mut app = App::default();
         app.keys.vim = cli.vim || (!cli.no_vim && appearance::preferred_vim());
         #[cfg(target_os = "macos")]
         {
+            app.documents = Some(documents);
             app.keys.flags = Some(rx);
             app.keys.wake = wake;
         }
@@ -166,6 +171,13 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         writer.finish()?;
         return Ok(());
     }
+    #[cfg(target_os = "macos")]
+    let _documents = peeknib_modifiers::DocumentEvents::install(files, move || {
+        // Initial open events can precede the window. The first event drains them.
+        if let Some(waker) = document_signal.get() {
+            let _ = waker.wake();
+        }
+    })?;
     #[cfg(target_os = "macos")]
     let _monitor = peeknib_modifiers::Monitor::install(move |meta, control, alt, shift| {
         let flags = oxiview::desktop::KeyModifiers {

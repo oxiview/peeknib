@@ -49,6 +49,8 @@ The script builds a locked release for `aarch64-apple-darwin`, checks the archit
 
 The script uses an ad hoc signature for local builds. It requires no developer certificate and does not submit the app for Apple notarization.
 
+In Finder, choose **Open With → PeekNib**. PeekNib registers 48 extensions. It can edit local Markdown (`.md`, `.markdown`, `.mdx`) and plain text (`.txt`) within the writing limits below, and offers read-only preview for the other 44 extensions. Selecting multiple files opens them in separate buffers, up to 32 in the window. To make PeekNib the default for one file type, select a file in Finder and choose **Get Info → Open with → PeekNib → Change All**.
+
 ## Views and skins
 
 The current desktop interface uses Simplified Chinese. The three view buttons are 阅读 (Read), 写作 (Write) and 对照 (Split).

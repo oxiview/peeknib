@@ -64,6 +64,8 @@ pub struct App {
     pub text: Option<TextSystem>,
     pub server: Option<reuse::Server>,
     inbox: Option<mpsc::Receiver<Target>>,
+    #[cfg(target_os = "macos")]
+    pub documents: Option<mpsc::Receiver<std::path::PathBuf>>,
     worker: Option<Worker>,
     serial: u64,
     reset: bool,
@@ -108,6 +110,8 @@ impl Default for App {
             text: None,
             server: None,
             inbox: None,
+            #[cfg(target_os = "macos")]
+            documents: None,
             worker: None,
             serial: 0,
             reset: true,
@@ -339,6 +343,22 @@ impl App {
             self.notice = e.to_string()
         }
     }
+    #[cfg(target_os = "macos")]
+    fn open_documents(&mut self) -> Result<bool> {
+        // The loader coalesces pending requests. Wait for each new buffer to
+        // finish loading before starting the next file from a Finder selection.
+        let mut changed = false;
+        while !self.busy && !self.composing() && self.finder.is_none() && self.desk.panel.is_none()
+        {
+            let Some(path) = self.documents.as_ref().and_then(|rx| rx.try_recv().ok()) else {
+                break;
+            };
+            self.open_buffer(Target::file(path))?;
+            changed = true;
+        }
+        Ok(changed)
+    }
+
     fn poll(&mut self) -> bool {
         let mut changed = self.desk.poll();
         while let Some(target) = self.inbox.as_ref().and_then(|rx| rx.try_recv().ok()) {
@@ -1611,6 +1631,8 @@ impl Application for App {
         let changed = self.poll() | self.modifier_event(e);
         let (skin, mode) = (self.skin, self.mode);
         let handled = self.handle(e)?;
+        #[cfg(target_os = "macos")]
+        let handled = self.open_documents()? || handled;
         self.materials
             .pulse
             .update(e, skin != self.skin, mode != self.mode, scheduler);

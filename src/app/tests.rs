@@ -1468,3 +1468,43 @@ fn sidebar_badges_follow_visible_entries_and_hidden_focus_is_released() {
     let s = input(&mut app);
     assert!(s.is_valid());
 }
+
+#[cfg(target_os = "macos")]
+#[test]
+fn finder_opens_wait_for_each_load_and_revisit_the_unsaved_draft() {
+    let (dir, mut app) = sample("alpha beta");
+    let original = app.req.target.path.clone();
+    command(&mut app, Key::Digit2);
+    keys(&mut app, "dw");
+    assert!(app.dirty());
+
+    let (send, jobs) = mpsc::channel();
+    let (done, results) = mpsc::channel();
+    app.worker = Some(Worker { send, results });
+    let (paths, documents) = mpsc::channel();
+    app.documents = Some(documents);
+    let first = dir.path().join("第一章 #1.md");
+    let second = dir.path().join("next.txt");
+    for path in [&first, &second] {
+        fs::write(path, "notes").unwrap();
+        paths.send(path.clone()).unwrap();
+    }
+    for expected in [&first, &second] {
+        assert!(app.open_documents().unwrap());
+        assert!(app.busy);
+        assert!(!app.open_documents().unwrap());
+        let (serial, req) = jobs.try_recv().unwrap();
+        assert_eq!(&req.target.path, expected);
+        assert!(jobs.try_recv().is_err());
+        done.send((serial, load(&req))).unwrap();
+        assert!(app.poll());
+    }
+    assert_eq!(app.buffer_count(), 3);
+    paths.send(original.clone()).unwrap();
+    assert!(app.open_documents().unwrap());
+    assert_eq!(app.buffer_count(), 3);
+    assert_eq!(app.req.target.path, original);
+    assert_eq!(app.field.as_ref().unwrap().value(), "beta");
+    assert!(app.dirty());
+    assert_eq!(fs::read_to_string(original).unwrap(), "alpha beta");
+}

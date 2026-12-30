@@ -1,6 +1,8 @@
-//! AppKit delivers standalone Command, Control and Option transitions through
-//! flagsChanged: rather than keyDown:. Observe only this application's flags.
+//! AppKit event adapters for PeekNib window input and Finder document opens.
 #![cfg(target_os = "macos")]
+
+mod documents;
+pub use documents::DocumentEvents;
 
 use block2::RcBlock;
 use objc2::{MainThreadMarker, rc::Retained, runtime::AnyObject};
