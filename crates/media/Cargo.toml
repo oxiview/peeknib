@@ -1,0 +1,17 @@
+[package]
+name = "peeknib-media"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+resvg = { version = "0.50", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFData", "CFCGTypes"] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = [
+    "std", "CGAffineTransform", "CGBitmapContext", "CGColorSpace", "CGContext",
+    "CGDataProvider", "CGImage", "CGPDFDocument", "CGPDFPage",
+] }

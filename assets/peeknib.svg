@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>PeekNib</title>
+  <defs>
+    <path id="plate" d="M396 100H628C733 100 796 100 853 143C864 151 873 160 881 171C924 228 924 291 924 396V628C924 733 924 796 881 853C873 864 864 873 853 881C796 924 733 924 628 924H396C291 924 228 924 171 881C160 873 151 864 143 853C100 796 100 733 100 628V396C100 291 100 228 143 171C151 160 160 151 171 143C228 100 291 100 396 100Z"/>
+    <linearGradient id="porcelain" x1="0.19" y1="0" x2="0.74" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".43" stop-color="#f8fcff"/>
+      <stop offset=".8" stop-color="#e9f1ff"/>
+      <stop offset="1" stop-color="#d3e1ff"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".62" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#b3c8e9"/>
+    </linearGradient>
+    <linearGradient id="metal" x1=".13" y1=".08" x2=".86" y2=".91">
+      <stop stop-color="#558fff"/>
+      <stop offset=".36" stop-color="#366af8"/>
+      <stop offset=".74" stop-color="#2549d8"/>
+      <stop offset="1" stop-color="#202d9e"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2=".64" y2="1">
+      <stop stop-color="#3478fc"/>
+      <stop offset=".62" stop-color="#2445d1"/>
+      <stop offset="1" stop-color="#3334bf"/>
+    </linearGradient>
+    <linearGradient id="facet" x1=".1" y1=".8" x2=".94" y2=".12">
+      <stop stop-color="#6271ff"/>
+      <stop offset=".53" stop-color="#3d73ff"/>
+      <stop offset="1" stop-color="#24cbfc"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1=".18" x2=".81" y2=".8">
+      <stop stop-color="#e3faff" stop-opacity=".8"/>
+      <stop offset=".43" stop-color="#95defb" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#94e8ff" stop-opacity=".56"/>
+    </linearGradient>
+    <linearGradient id="inset" x1=".4" y1="0" x2=".53" y2="1">
+      <stop stop-color="#cfdcff"/>
+      <stop offset=".16" stop-color="#eef6ff"/>
+      <stop offset=".86" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="drop" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+    <filter id="contact" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <!-- The faceted silhouette, slit and round breathing hole share the
+         normalized coordinates of the window's pen-nib mark. -->
+    <path id="nib" d="M50 60L790 230L950 650L610 980L200 800Z"/>
+    <clipPath id="face"><use href="#nib"/></clipPath>
+  </defs>
+  <use href="#plate" transform="translate(0 17)" fill="#122444" opacity=".25" filter="url(#drop)"/>
+  <use href="#plate" transform="translate(0 5)" fill="#263756" opacity=".26" filter="url(#contact)"/>
+  <use href="#plate" fill="url(#porcelain)" stroke="url(#rim)" stroke-width="7"/>
+  <use href="#plate" transform="translate(10.24 10.24) scale(.98)" fill="none" stroke="#fff" stroke-opacity=".66" stroke-width="2.6"/>
+  <g transform="translate(186 170) scale(.635)">
+    <use href="#nib" transform="translate(8 44)" fill="#274ec5" opacity=".24" filter="url(#drop)"/>
+    <use href="#nib" transform="translate(2 18)" fill="#0c2287" opacity=".25" filter="url(#contact)"/>
+    <use href="#nib" transform="translate(0 15)" fill="#2439b9"/>
+    <use href="#nib" fill="url(#metal)"/>
+    <g clip-path="url(#face)">
+      <path d="M50 60L789 230L490 500Z" fill="#83e4ff" opacity=".2"/>
+      <path d="M50 60L490 500L785 810L610 980L200 800Z" fill="url(#left)"/>
+      <path d="M200 800L490 500L785 810L610 980Z" fill="#172d9d" opacity=".24"/>
+      <path d="M790 230L950 650L610 980L525 771Z" fill="url(#facet)"/>
+      <path d="M790 230L950 650L785 810L715 386Z" fill="#94f5ff" opacity=".15"/>
+      <path d="M790 230L525 771L610 980" fill="none" stroke="#b1d6ff" stroke-opacity=".44" stroke-width="3"/>
+      <use href="#nib" fill="none" stroke="url(#glint)" stroke-width="12"/>
+    </g>
+    <circle cx="490" cy="504" r="114" fill="#91dcff" opacity=".58"/>
+    <circle cx="490" cy="500" r="114" fill="#162395" opacity=".65"/>
+    <circle cx="490" cy="500" r="109" fill="url(#inset)"/>
+    <path d="M50 60L528 462L450 540Z" fill="#f9fcff"/>
+  </g>
+</svg>
